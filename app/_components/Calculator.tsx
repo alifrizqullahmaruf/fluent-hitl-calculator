@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import { Info } from "lucide-react";
 import type { CalculatorInput } from "@/lib/calculator.types";
 import { calculateHitlSavings } from "@/lib/calculator";
 import { inputToSearchParams } from "@/lib/url-state";
@@ -13,11 +14,13 @@ import { ResultsHeader } from "./result-panel/ResultsHeader";
 import { SummaryCardsGrid } from "./result-panel/SummaryCardsGrid";
 import { CostComparisonTable } from "./result-panel/CostComparisonTable";
 import { WorkflowImpactCard } from "./result-panel/WorkflowImpactCard";
+import { CalculationBreakdownModal } from "./result-panel/CalculationBreakdownModal";
 import { ScaleSavingsBanner } from "./footer/ScaleSavingsBanner";
 import { SLIDER_BOUNDS } from "@/lib/calculator.types";
 
 export function Calculator({ initial }: { initial: CalculatorInput }) {
   const [input, setInput] = useState<CalculatorInput>(initial);
+  const [showBreakdown, setShowBreakdown] = useState(false);
   const result = useMemo(() => calculateHitlSavings(input), [input]);
   const router = useRouter();
 
@@ -82,7 +85,17 @@ export function Calculator({ initial }: { initial: CalculatorInput }) {
 
         {/* Result Panel */}
         <section className="flex flex-col gap-6">
-          <ResultsHeader />
+          <div className="flex items-center justify-between gap-3">
+            <ResultsHeader />
+            <button
+              type="button"
+              onClick={() => setShowBreakdown(true)}
+              className="flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1.5 text-xs font-semibold text-brand-700 ring-1 ring-brand-100 transition hover:bg-brand-100"
+            >
+              <Info className="h-3.5 w-3.5" />
+              How is this calculated?
+            </button>
+          </div>
           <SummaryCardsGrid result={result} />
           <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
             <CostComparisonTable input={input} result={result} />
@@ -97,6 +110,13 @@ export function Calculator({ initial }: { initial: CalculatorInput }) {
       <div className="mx-auto mt-6 max-w-7xl">
         <ScaleSavingsBanner />
       </div>
+
+      <CalculationBreakdownModal
+        input={input}
+        result={result}
+        open={showBreakdown}
+        onClose={() => setShowBreakdown(false)}
+      />
     </div>
   );
 }
