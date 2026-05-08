@@ -1,12 +1,17 @@
-import { Languages } from "lucide-react";
+import Image from "next/image";
 
 export function HeaderBlock() {
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center gap-2">
-        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500 text-white">
-          <Languages className="h-5 w-5" strokeWidth={2.5} />
-        </span>
+        <Image
+          src="/logo.png"
+          alt="Fluent logo"
+          width={36}
+          height={36}
+          priority
+          className="h-9 w-9 object-contain"
+        />
         <span className="text-base font-semibold tracking-tight text-foreground">
           Fluent
         </span>
