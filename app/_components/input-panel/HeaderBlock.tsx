@@ -7,10 +7,10 @@ export function HeaderBlock() {
         <Image
           src="/logo.png"
           alt="Fluent logo"
-          width={56}
-          height={56}
+          width={1024}
+          height={461}
           priority
-          className="h-14 w-14 object-contain"
+          className="h-12 w-auto object-contain"
         />
         <span className="text-2xl font-bold tracking-tight text-foreground">
           Fluent
