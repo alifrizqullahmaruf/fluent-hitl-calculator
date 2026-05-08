@@ -3,16 +3,16 @@ import Image from "next/image";
 export function HeaderBlock() {
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-3">
         <Image
           src="/logo.png"
           alt="Fluent logo"
-          width={36}
-          height={36}
+          width={56}
+          height={56}
           priority
-          className="h-9 w-9 object-contain"
+          className="h-14 w-14 object-contain"
         />
-        <span className="text-base font-semibold tracking-tight text-foreground">
+        <span className="text-2xl font-bold tracking-tight text-foreground">
           Fluent
         </span>
       </div>
