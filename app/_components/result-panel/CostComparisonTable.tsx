@@ -18,43 +18,43 @@ export function CostComparisonTable({
   const rows: Array<{
     metric: string;
     current: string;
-    withGlobalizer: string;
+    withFluent: string;
     highlight?: boolean;
   }> = [
     {
       metric: "Monthly Word Volume",
       current: formatInteger(input.monthlyTranslationVolume),
-      withGlobalizer: formatInteger(input.monthlyTranslationVolume),
+      withFluent: formatInteger(input.monthlyTranslationVolume),
     },
     {
       metric: "HITL Rate",
       current: formatPercent(input.currentHitlRate, 0),
-      withGlobalizer: formatPercent(result.newHitlRate, 0),
+      withFluent: formatPercent(result.newHitlRate, 0),
     },
     {
       metric: "Words Requiring HITL",
       current: formatInteger(result.currentHitlWords),
-      withGlobalizer: formatInteger(result.newHitlWords),
+      withFluent: formatInteger(result.newHitlWords),
     },
     {
       metric: "HITL Cost",
       current: formatCurrencyWhole(result.currentHitlCost),
-      withGlobalizer: formatCurrencyWhole(result.newHitlCost),
+      withFluent: formatCurrencyWhole(result.newHitlCost),
     },
     {
-      metric: "Globalizer Cost",
+      metric: "Fluent Cost",
       current: "—",
-      withGlobalizer: formatCurrencyWhole(result.globalizerUsageCost),
+      withFluent: formatCurrencyWhole(result.fluentUsageCost),
     },
     {
       metric: "Total Cost",
       current: formatCurrencyWhole(result.currentHitlCost),
-      withGlobalizer: formatCurrencyWhole(result.totalCostWithGlobalizer),
+      withFluent: formatCurrencyWhole(result.totalCostWithFluent),
     },
     {
       metric: "Monthly Savings",
       current: "—",
-      withGlobalizer: formatCurrencyWhole(result.monthlySavings),
+      withFluent: formatCurrencyWhole(result.monthlySavings),
       highlight: true,
     },
   ];
@@ -70,7 +70,7 @@ export function CostComparisonTable({
             <tr className="border-b border-border text-[11px] font-semibold uppercase tracking-wider text-muted">
               <th className="py-2 pr-3 text-left">Metric</th>
               <th className="py-2 pr-3 text-left">Current Process</th>
-              <th className="py-2 pl-3 text-left">With Globalizer</th>
+              <th className="py-2 pl-3 text-left">With Fluent</th>
             </tr>
           </thead>
           <tbody>
@@ -100,7 +100,7 @@ export function CostComparisonTable({
                         : "text-foreground"
                   }`}
                 >
-                  {row.withGlobalizer}
+                  {row.withFluent}
                 </td>
               </tr>
             ))}

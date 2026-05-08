@@ -2,22 +2,22 @@
 
 ## 1. Product Overview
 
-**HITL Cost Savings Calculator** adalah aplikasi kalkulator interaktif yang digunakan untuk menghitung estimasi penghematan biaya proses penerjemahan ketika perusahaan menggunakan Globalizer.
+**HITL Cost Savings Calculator** adalah aplikasi kalkulator interaktif yang digunakan untuk menghitung estimasi penghematan biaya proses penerjemahan ketika perusahaan menggunakan Fluent.
 
 Aplikasi ini membandingkan dua kondisi:
 
 1. **Current Process**  
    Biaya saat ini ketika proses review terjemahan masih banyak dilakukan oleh manusia atau HITL.
 
-2. **With Globalizer**  
-   Biaya baru setelah Globalizer mengurangi sebagian besar kebutuhan review manusia.
+2. **With Fluent**  
+   Biaya baru setelah Fluent mengurangi sebagian besar kebutuhan review manusia.
 
 Tujuan utama aplikasi ini adalah menampilkan estimasi:
 
 - Current HITL Cost
-- New HITL Cost with Globalizer
-- Globalizer Usage Cost
-- Total Cost with Globalizer
+- New HITL Cost with Fluent
+- Fluent Usage Cost
+- Total Cost with Fluent
 - Monthly Savings
 - Cost Reduction Percentage
 - Workflow Impact
@@ -30,12 +30,12 @@ Dalam proses translation workflow, perusahaan biasanya membutuhkan review manusi
 
 Masalahnya, jika volume terjemahan besar, biaya review manusia bisa menjadi sangat mahal.
 
-Globalizer membantu mengurangi kebutuhan review manusia dengan cara meningkatkan kualitas translation workflow, sehingga tidak semua kata perlu dicek ulang oleh manusia.
+Fluent membantu mengurangi kebutuhan review manusia dengan cara meningkatkan kualitas translation workflow, sehingga tidak semua kata perlu dicek ulang oleh manusia.
 
 Aplikasi ini dibuat untuk membantu user memahami:
 
 - Berapa biaya HITL saat ini
-- Berapa biaya setelah memakai Globalizer
+- Berapa biaya setelah memakai Fluent
 - Berapa banyak penghematan yang bisa didapat
 - Berapa persen cost reduction yang terjadi
 - Berapa banyak pekerjaan review manusia yang dapat dikurangi
@@ -47,11 +47,11 @@ Aplikasi ini dibuat untuk membantu user memahami:
 Tujuan aplikasi:
 
 1. Membantu user menghitung biaya HITL saat ini.
-2. Membantu user menghitung biaya baru setelah memakai Globalizer.
+2. Membantu user menghitung biaya baru setelah memakai Fluent.
 3. Menampilkan estimasi penghematan bulanan.
 4. Menampilkan persentase pengurangan biaya.
 5. Menampilkan dampak terhadap workflow review manusia.
-6. Menjadi sales/value calculator untuk menunjukkan manfaat Globalizer.
+6. Menjadi sales/value calculator untuk menunjukkan manfaat Fluent.
 
 ---
 
@@ -65,9 +65,9 @@ User yang mengelola proses penerjemahan dalam skala besar dan ingin mengetahui p
 
 ### Secondary User
 
-**Sales Team Globalizer**
+**Sales Team Fluent**
 
-Tim sales dapat menggunakan aplikasi ini untuk menjelaskan value Globalizer kepada calon customer secara visual dan mudah dipahami.
+Tim sales dapat menggunakan aplikasi ini untuk menjelaskan value Fluent kepada calon customer secara visual dan mudah dipahami.
 
 ---
 
@@ -79,8 +79,8 @@ User flow utama:
 2. User mengisi jumlah kata terjemahan per bulan.
 3. User mengatur persentase HITL saat ini.
 4. User mengisi biaya review manusia per kata.
-5. User mengatur persentase pengurangan HITL oleh Globalizer.
-6. User mengisi harga Globalizer per kata.
+5. User mengatur persentase pengurangan HITL oleh Fluent.
+6. User mengisi harga Fluent per kata.
 7. Sistem menghitung semua hasil secara otomatis.
 8. User melihat hasil pada card, tabel, dan visualisasi.
 
@@ -99,9 +99,9 @@ flowchart TD
 
     D -- Valid --> F[Ambil semua nilai input]
     F --> G[Hitung biaya HITL saat ini]
-    G --> H[Hitung pengurangan HITL oleh Globalizer]
+    G --> H[Hitung pengurangan HITL oleh Fluent]
     H --> I[Hitung biaya HITL baru]
-    I --> J[Hitung biaya penggunaan Globalizer]
+    I --> J[Hitung biaya penggunaan Fluent]
     J --> K[Hitung total biaya baru]
     K --> L[Hitung monthly savings]
     L --> M[Hitung cost reduction]
@@ -120,8 +120,8 @@ flowchart TD
     C --> D[User mengisi Monthly Translation Volume]
     D --> E[User mengatur Current HITL Rate]
     E --> F[User mengisi Cost per HITL Word]
-    F --> G[User mengatur Globalizer HITL Reduction]
-    G --> H[User mengisi Globalizer Price per Word]
+    F --> G[User mengatur Fluent HITL Reduction]
+    G --> H[User mengisi Fluent Price per Word]
     H --> I[Sistem menghitung otomatis secara real time]
     I --> J[User melihat ringkasan hasil di card]
     J --> K[User melihat tabel cost comparison]
@@ -141,8 +141,8 @@ flowchart TD
     B --> C[Ambil monthlyVolume]
     C --> D[Ambil currentHitlRate]
     D --> E[Ambil costPerHitlWord]
-    E --> F[Ambil globalizerHitlReduction]
-    F --> G[Ambil globalizerPricePerWord]
+    E --> F[Ambil fluentHitlReduction]
+    F --> G[Ambil fluentPricePerWord]
 
     G --> H[Konversi persen ke desimal]
     H --> I[Hitung currentHitlWords]
@@ -150,8 +150,8 @@ flowchart TD
     J --> K[Hitung reducedHitlWords]
     K --> L[Hitung newHitlWords]
     L --> M[Hitung newHitlCost]
-    M --> N[Hitung globalizerUsageCost]
-    N --> O[Hitung totalCostWithGlobalizer]
+    M --> N[Hitung fluentUsageCost]
+    N --> O[Hitung totalCostWithFluent]
     O --> P[Hitung monthlySavings]
     P --> Q[Hitung costReduction]
     Q --> R[Kirim hasil ke frontend]
@@ -172,10 +172,10 @@ flowchart TD
     D -- Ya --> F{Cost per HITL Word lebih besar sama dengan 0}
 
     F -- Tidak --> G[Tampilkan error cost HITL]
-    F -- Ya --> H{Globalizer Reduction antara 0 sampai 100}
+    F -- Ya --> H{Fluent Reduction antara 0 sampai 100}
 
     H -- Tidak --> I[Tampilkan error reduction]
-    H -- Ya --> J{Globalizer Price lebih besar sama dengan 0}
+    H -- Ya --> J{Fluent Price lebih besar sama dengan 0}
 
     J -- Tidak --> K[Tampilkan error price]
     J -- Ya --> L[Input valid]
@@ -191,8 +191,8 @@ flowchart TD
 | monthlyTranslationVolume | number | Jumlah kata yang diterjemahkan per bulan | 1000000 |
 | currentHitlRate | number | Persentase kata yang perlu direview manusia saat ini | 20 |
 | costPerHitlWord | number | Biaya review manusia per kata | 0.05 |
-| globalizerHitlReduction | number | Persentase pengurangan HITL oleh Globalizer | 85 |
-| globalizerPricePerWord | number | Harga Globalizer per kata | 0.003 |
+| fluentHitlReduction | number | Persentase pengurangan HITL oleh Fluent | 85 |
+| fluentPricePerWord | number | Harga Fluent per kata | 0.003 |
 
 ---
 
@@ -205,8 +205,8 @@ flowchart TD
 | reducedHitlWords | Jumlah kata review yang berhasil dikurangi | 170000 |
 | newHitlWords | Sisa kata yang masih perlu direview | 30000 |
 | newHitlCost | Biaya HITL baru | 1500 |
-| globalizerUsageCost | Biaya penggunaan Globalizer | 3000 |
-| totalCostWithGlobalizer | Total biaya baru setelah memakai Globalizer | 4500 |
+| fluentUsageCost | Biaya penggunaan Fluent | 3000 |
+| totalCostWithFluent | Total biaya baru setelah memakai Fluent | 4500 |
 | monthlySavings | Penghematan bulanan | 5500 |
 | costReduction | Persentase pengurangan biaya | 55 |
 | newHitlRate | Persentase HITL baru terhadap total volume | 3 |
@@ -221,8 +221,8 @@ Misalnya:
 V = Monthly Translation Volume
 R = Current HITL Rate
 C = Cost per HITL Word
-G = Globalizer HITL Reduction
-P = Globalizer Price per Word
+G = Fluent HITL Reduction
+P = Fluent Price per Word
 ```
 
 Karena `R` dan `G` berbentuk persen:
@@ -268,22 +268,22 @@ New HITL Words = Current HITL Words × (1 - G_decimal)
 New HITL Cost = New HITL Words × C
 ```
 
-### 12.6 Globalizer Usage Cost
+### 12.6 Fluent Usage Cost
 
 ```text
-Globalizer Usage Cost = V × P
+Fluent Usage Cost = V × P
 ```
 
-### 12.7 Total Cost with Globalizer
+### 12.7 Total Cost with Fluent
 
 ```text
-Total Cost with Globalizer = New HITL Cost + Globalizer Usage Cost
+Total Cost with Fluent = New HITL Cost + Fluent Usage Cost
 ```
 
 ### 12.8 Monthly Savings
 
 ```text
-Monthly Savings = Current HITL Cost - Total Cost with Globalizer
+Monthly Savings = Current HITL Cost - Total Cost with Fluent
 ```
 
 ### 12.9 Cost Reduction
@@ -309,8 +309,8 @@ Input:
   "monthlyTranslationVolume": 1000000,
   "currentHitlRate": 20,
   "costPerHitlWord": 0.05,
-  "globalizerHitlReduction": 85,
-  "globalizerPricePerWord": 0.003
+  "fluentHitlReduction": 85,
+  "fluentPricePerWord": 0.003
 }
 ```
 
@@ -342,13 +342,13 @@ New HITL Cost = $1,500
 ```
 
 ```text
-Globalizer Usage Cost = 1,000,000 × $0.003
-Globalizer Usage Cost = $3,000
+Fluent Usage Cost = 1,000,000 × $0.003
+Fluent Usage Cost = $3,000
 ```
 
 ```text
-Total Cost with Globalizer = $1,500 + $3,000
-Total Cost with Globalizer = $4,500
+Total Cost with Fluent = $1,500 + $3,000
+Total Cost with Fluent = $4,500
 ```
 
 ```text
@@ -375,8 +375,8 @@ New HITL Rate = 3%
   "monthlyTranslationVolume": 1000000,
   "currentHitlRate": 20,
   "costPerHitlWord": 0.05,
-  "globalizerHitlReduction": 85,
-  "globalizerPricePerWord": 0.003
+  "fluentHitlReduction": 85,
+  "fluentPricePerWord": 0.003
 }
 ```
 
@@ -392,11 +392,11 @@ New HITL Rate = 3%
     "hitlWords": 200000,
     "hitlCost": 10000
   },
-  "withGlobalizer": {
+  "withFluent": {
     "hitlRate": 3,
     "hitlWords": 30000,
     "newHitlCost": 1500,
-    "globalizerUsageCost": 3000,
+    "fluentUsageCost": 3000,
     "totalCost": 4500
   },
   "savings": {
@@ -417,8 +417,8 @@ START
 INPUT monthlyVolume
 INPUT currentHitlRate
 INPUT costPerHitlWord
-INPUT globalizerHitlReduction
-INPUT globalizerPricePerWord
+INPUT fluentHitlReduction
+INPUT fluentPricePerWord
 
 IF monthlyVolume <= 0 THEN
     SHOW "Monthly volume harus lebih dari 0"
@@ -435,30 +435,30 @@ IF costPerHitlWord < 0 THEN
     STOP
 END IF
 
-IF globalizerHitlReduction < 0 OR globalizerHitlReduction > 100 THEN
-    SHOW "Globalizer HITL reduction harus di antara 0 sampai 100"
+IF fluentHitlReduction < 0 OR fluentHitlReduction > 100 THEN
+    SHOW "Fluent HITL reduction harus di antara 0 sampai 100"
     STOP
 END IF
 
-IF globalizerPricePerWord < 0 THEN
-    SHOW "Globalizer price per word tidak boleh negatif"
+IF fluentPricePerWord < 0 THEN
+    SHOW "Fluent price per word tidak boleh negatif"
     STOP
 END IF
 
 currentHitlRateDecimal = currentHitlRate / 100
-globalizerHitlReductionDecimal = globalizerHitlReduction / 100
+fluentHitlReductionDecimal = fluentHitlReduction / 100
 
 currentHitlWords = monthlyVolume * currentHitlRateDecimal
 currentHitlCost = currentHitlWords * costPerHitlWord
 
-reducedHitlWords = currentHitlWords * globalizerHitlReductionDecimal
+reducedHitlWords = currentHitlWords * fluentHitlReductionDecimal
 newHitlWords = currentHitlWords - reducedHitlWords
 
 newHitlCost = newHitlWords * costPerHitlWord
-globalizerUsageCost = monthlyVolume * globalizerPricePerWord
+fluentUsageCost = monthlyVolume * fluentPricePerWord
 
-totalCostWithGlobalizer = newHitlCost + globalizerUsageCost
-monthlySavings = currentHitlCost - totalCostWithGlobalizer
+totalCostWithFluent = newHitlCost + fluentUsageCost
+monthlySavings = currentHitlCost - totalCostWithFluent
 
 IF currentHitlCost > 0 THEN
     costReduction = monthlySavings / currentHitlCost * 100
@@ -466,15 +466,15 @@ ELSE
     costReduction = 0
 END IF
 
-newHitlRate = currentHitlRate * (1 - globalizerHitlReductionDecimal)
+newHitlRate = currentHitlRate * (1 - fluentHitlReductionDecimal)
 
 DISPLAY currentHitlWords
 DISPLAY currentHitlCost
 DISPLAY reducedHitlWords
 DISPLAY newHitlWords
 DISPLAY newHitlCost
-DISPLAY globalizerUsageCost
-DISPLAY totalCostWithGlobalizer
+DISPLAY fluentUsageCost
+DISPLAY totalCostWithFluent
 DISPLAY monthlySavings
 DISPLAY costReduction
 DISPLAY newHitlRate
@@ -491,8 +491,8 @@ type CalculatorInput = {
   monthlyTranslationVolume: number;
   currentHitlRate: number;
   costPerHitlWord: number;
-  globalizerHitlReduction: number;
-  globalizerPricePerWord: number;
+  fluentHitlReduction: number;
+  fluentPricePerWord: number;
 };
 
 type CalculatorResult = {
@@ -501,8 +501,8 @@ type CalculatorResult = {
   reducedHitlWords: number;
   newHitlWords: number;
   newHitlCost: number;
-  globalizerUsageCost: number;
-  totalCostWithGlobalizer: number;
+  fluentUsageCost: number;
+  totalCostWithFluent: number;
   monthlySavings: number;
   costReduction: number;
   newHitlRate: number;
@@ -513,8 +513,8 @@ function calculateHitlSavings(input: CalculatorInput): CalculatorResult {
     monthlyTranslationVolume,
     currentHitlRate,
     costPerHitlWord,
-    globalizerHitlReduction,
-    globalizerPricePerWord,
+    fluentHitlReduction,
+    fluentPricePerWord,
   } = input;
 
   if (monthlyTranslationVolume <= 0) {
@@ -529,16 +529,16 @@ function calculateHitlSavings(input: CalculatorInput): CalculatorResult {
     throw new Error("Cost per HITL word cannot be negative");
   }
 
-  if (globalizerHitlReduction < 0 || globalizerHitlReduction > 100) {
-    throw new Error("Globalizer HITL reduction must be between 0 and 100");
+  if (fluentHitlReduction < 0 || fluentHitlReduction > 100) {
+    throw new Error("Fluent HITL reduction must be between 0 and 100");
   }
 
-  if (globalizerPricePerWord < 0) {
-    throw new Error("Globalizer price per word cannot be negative");
+  if (fluentPricePerWord < 0) {
+    throw new Error("Fluent price per word cannot be negative");
   }
 
   const currentHitlRateDecimal = currentHitlRate / 100;
-  const globalizerHitlReductionDecimal = globalizerHitlReduction / 100;
+  const fluentHitlReductionDecimal = fluentHitlReduction / 100;
 
   const currentHitlWords =
     monthlyTranslationVolume * currentHitlRateDecimal;
@@ -547,7 +547,7 @@ function calculateHitlSavings(input: CalculatorInput): CalculatorResult {
     currentHitlWords * costPerHitlWord;
 
   const reducedHitlWords =
-    currentHitlWords * globalizerHitlReductionDecimal;
+    currentHitlWords * fluentHitlReductionDecimal;
 
   const newHitlWords =
     currentHitlWords - reducedHitlWords;
@@ -555,14 +555,14 @@ function calculateHitlSavings(input: CalculatorInput): CalculatorResult {
   const newHitlCost =
     newHitlWords * costPerHitlWord;
 
-  const globalizerUsageCost =
-    monthlyTranslationVolume * globalizerPricePerWord;
+  const fluentUsageCost =
+    monthlyTranslationVolume * fluentPricePerWord;
 
-  const totalCostWithGlobalizer =
-    newHitlCost + globalizerUsageCost;
+  const totalCostWithFluent =
+    newHitlCost + fluentUsageCost;
 
   const monthlySavings =
-    currentHitlCost - totalCostWithGlobalizer;
+    currentHitlCost - totalCostWithFluent;
 
   const costReduction =
     currentHitlCost > 0
@@ -570,7 +570,7 @@ function calculateHitlSavings(input: CalculatorInput): CalculatorResult {
       : 0;
 
   const newHitlRate =
-    currentHitlRate * (1 - globalizerHitlReductionDecimal);
+    currentHitlRate * (1 - fluentHitlReductionDecimal);
 
   return {
     currentHitlWords,
@@ -578,8 +578,8 @@ function calculateHitlSavings(input: CalculatorInput): CalculatorResult {
     reducedHitlWords,
     newHitlWords,
     newHitlCost,
-    globalizerUsageCost,
-    totalCostWithGlobalizer,
+    fluentUsageCost,
+    totalCostWithFluent,
     monthlySavings,
     costReduction,
     newHitlRate,
@@ -604,8 +604,8 @@ HITLCostSavingsCalculator
 │   │   │   └── VolumePresetChips (100K · 1M · 10M)
 │   │   ├── CurrentHitlRateSlider (5%–70%)
 │   │   ├── CostPerHitlWordSlider ($0.02–$0.15)
-│   │   ├── GlobalizerHitlReductionSlider (25%–90%)
-│   │   ├── GlobalizerPricePerWordSlider ($0.001–$0.01)
+│   │   ├── FluentHitlReductionSlider (25%–90%)
+│   │   ├── FluentPricePerWordSlider ($0.001–$0.01)
 │   │   └── HowItWorksCard
 │   │
 │   └── ResultPanel
@@ -613,7 +613,7 @@ HITLCostSavingsCalculator
 │       ├── SummaryCardsGrid (3 × 2)
 │       │   ├── CurrentHitlCostCard
 │       │   ├── NewHitlCostCard
-│       │   ├── GlobalizerUsageCostCard
+│       │   ├── FluentUsageCostCard
 │       │   ├── TotalCostCard
 │       │   ├── MonthlySavingsCard (success-themed)
 │       │   └── CostReductionCard (success-themed)
@@ -686,9 +686,9 @@ Section Label (uppercase): 11px sampai 12px, font weight 600, letter-spacing 0.0
 Spesifikasi visual berdasarkan referensi desain mockup:
 
 **Header Block (top of Input Panel)**
-- Logo Globalizer (huruf "G" stylized warna ungu) berdampingan dengan nama "Globalizer"
+- Logo Fluent (huruf "G" stylized warna ungu) berdampingan dengan nama "Fluent"
 - Title: "HITL Cost Savings Calculator"
-- Tagline: "See how much translation rework Globalizer can eliminate."
+- Tagline: "See how much translation rework Fluent can eliminate."
 
 **Monthly Translation Volume Card**
 - Background: gradient ungu (sekitar `#6366F1` → `#818CF8`), text putih
@@ -715,41 +715,41 @@ Spesifikasi visual berdasarkan referensi desain mockup:
 |---|---|---|---|---|
 | 2 | Current HITL Rate | 5% | 70% | 20% |
 | 3 | Cost per HITL Word | $0.02 | $0.15 | $0.05 |
-| 4 | Globalizer HITL Reduction | 25% | 90% | 85% |
-| 5 | Globalizer Price per Word | $0.001 | $0.01 | $0.003 |
+| 4 | Fluent HITL Reduction | 25% | 90% | 85% |
+| 5 | Fluent Price per Word | $0.001 | $0.01 | $0.003 |
 
 **How It Works Card**
 - Posisi: paling bawah Input Panel
 - Background biru/ungu sangat muda, icon lightbulb di kiri
 - Heading: "How it works"
-- Body: "We calculate your current human-in-the-loop (HITL) costs and compare them to costs with Globalizer, which reduces the need for manual review and correction."
+- Body: "We calculate your current human-in-the-loop (HITL) costs and compare them to costs with Fluent, which reduces the need for manual review and correction."
 
 **Summary Cards (grid 3 × 2)**
 - Setiap card: icon bulat di kiri atas, label uppercase kecil, value besar (24–32px font weight 700), sub-text "per month"
-- 4 card biaya (Current HITL Cost, New HITL Cost, Globalizer Usage, Total Cost): icon background ungu muda, value warna gelap (`#111827`)
+- 4 card biaya (Current HITL Cost, New HITL Cost, Fluent Usage, Total Cost): icon background ungu muda, value warna gelap (`#111827`)
 - 2 card success (Monthly Savings, Cost Reduction): icon background hijau muda (`#D1FAE5`), value warna hijau (`#10B981`)
 - Icon mapping (saran):
 
 | Card | Icon |
 |---|---|
 | Current HITL Cost | users / group |
-| New HITL Cost with Globalizer | single user |
-| Globalizer Usage Cost | database / stack |
-| Total Cost with Globalizer | calculator |
+| New HITL Cost with Fluent | single user |
+| Fluent Usage Cost | database / stack |
+| Total Cost with Fluent | calculator |
 | Monthly Savings | trending-up |
 | Cost Reduction | percent |
 
 **Cost Comparison Table**
 - Header: METRIC | CURRENT PROCESS | WITH GLOBALIZER
-- Cell pada kolom "With Globalizer" untuk metric biaya: text hijau
+- Cell pada kolom "With Fluent" untuk metric biaya: text hijau
 - Row "Monthly Savings" di-highlight dengan tint hijau muda
-- Cell N/A untuk Current Process (mis. Globalizer Cost, Monthly Savings) ditampilkan sebagai "—"
+- Cell N/A untuk Current Process (mis. Fluent Cost, Monthly Savings) ditampilkan sebagai "—"
 
 **Workflow Impact Card**
 - Visualisasi bar chart sederhana di sisi kiri:
   - Bar tinggi ungu = `currentHitlWords` (e.g. 200,000 words "Require human review today")
   - Badge "85% reduction" + arrow lengkung ke bar berikutnya
-  - Bar pendek hijau = `newHitlWords` (e.g. 30,000 words "Require human review with Globalizer")
+  - Bar pendek hijau = `newHitlWords` (e.g. 30,000 words "Require human review with Fluent")
 - Di bawah visualisasi: badge hijau dengan icon check:
 
 ```text
@@ -821,9 +821,9 @@ $0.05
 
 ---
 
-### FR-004: Input Globalizer HITL Reduction
+### FR-004: Input Fluent HITL Reduction
 
-User dapat mengatur estimasi pengurangan kebutuhan HITL oleh Globalizer.
+User dapat mengatur estimasi pengurangan kebutuhan HITL oleh Fluent.
 
 Validation:
 
@@ -840,9 +840,9 @@ Example:
 
 ---
 
-### FR-005: Input Globalizer Price per Word
+### FR-005: Input Fluent Price per Word
 
-User dapat memasukkan harga Globalizer per kata.
+User dapat memasukkan harga Fluent per kata.
 
 Validation:
 
@@ -869,9 +869,9 @@ Sistem harus menghitung ulang hasil secara otomatis setiap kali user mengubah in
 Sistem harus menampilkan card hasil utama:
 
 1. Current HITL Cost
-2. New HITL Cost with Globalizer
-3. Globalizer Usage Cost
-4. Total Cost with Globalizer
+2. New HITL Cost with Fluent
+3. Fluent Usage Cost
+4. Total Cost with Fluent
 5. Monthly Savings
 6. Cost Reduction
 
@@ -881,13 +881,13 @@ Sistem harus menampilkan card hasil utama:
 
 Sistem harus menampilkan tabel perbandingan:
 
-| Metric | Current Process | With Globalizer |
+| Metric | Current Process | With Fluent |
 |---|---|---|
 | Monthly Word Volume | 1,000,000 | 1,000,000 |
 | HITL Rate | 20% | 3% |
 | Words Requiring HITL | 200,000 | 30,000 |
 | HITL Cost | $10,000 | $1,500 |
-| Globalizer Cost | - | $3,000 |
+| Fluent Cost | - | $3,000 |
 | Total Cost | $10,000 | $4,500 |
 | Monthly Saving | - | $5,500 |
 
@@ -898,10 +898,10 @@ Sistem harus menampilkan tabel perbandingan:
 Sistem harus menampilkan dampak workflow:
 
 ```text
-Before Globalizer:
+Before Fluent:
 200,000 words require human review
 
-After Globalizer:
+After Fluent:
 30,000 words require human review
 
 Review reduction:
@@ -932,8 +932,8 @@ Setiap slider memiliki range minimum dan maksimum yang ditampilkan di bawah trac
 |---|---|---|---|
 | Current HITL Rate | 5% | 70% | 20% |
 | Cost per HITL Word | $0.02 | $0.15 | $0.05 |
-| Globalizer HITL Reduction | 25% | 90% | 85% |
-| Globalizer Price per Word | $0.001 | $0.01 | $0.003 |
+| Fluent HITL Reduction | 25% | 90% | 85% |
+| Fluent Price per Word | $0.001 | $0.01 | $0.003 |
 
 Slider tidak dapat di-drag di luar range. Jika ada manual input alternatif, tetap mengikuti validasi pada FR-001 sampai FR-005.
 
@@ -950,8 +950,8 @@ Sistem menampilkan card edukasi singkat di bagian bawah Input Panel dengan icon 
 Sistem menampilkan visualisasi bar chart yang membandingkan:
 
 - Bar tinggi (ungu) — `currentHitlWords` dengan label "Require human review today"
-- Badge "X% reduction" yang menampilkan `globalizerHitlReduction` di antara dua bar
-- Bar pendek (hijau) — `newHitlWords` dengan label "Require human review with Globalizer"
+- Badge "X% reduction" yang menampilkan `fluentHitlReduction` di antara dua bar
+- Bar pendek (hijau) — `newHitlWords` dengan label "Require human review with Fluent"
 
 Tinggi bar harus proporsional terhadap nilai numerik (skala relatif). Di bawah visualisasi, tampilkan badge konfirmasi hijau:
 
@@ -1015,9 +1015,9 @@ Logic kalkulasi harus dipisahkan dari UI agar mudah dites dan dikembangkan.
 | Monthly volume 0 | Tampilkan error |
 | Current HITL rate 0% | Current HITL cost menjadi 0 |
 | Current HITL rate 100% | Semua kata masuk proses HITL |
-| Globalizer reduction 0% | Tidak ada pengurangan HITL |
-| Globalizer reduction 100% | Tidak ada HITL words tersisa |
-| Globalizer price 0 | Globalizer usage cost menjadi 0 |
+| Fluent reduction 0% | Tidak ada pengurangan HITL |
+| Fluent reduction 100% | Tidak ada HITL words tersisa |
+| Fluent price 0 | Fluent usage cost menjadi 0 |
 | Monthly savings negatif | Tampilkan bahwa biaya baru lebih mahal |
 | Current HITL cost 0 | Cost reduction menjadi 0 untuk menghindari division by zero |
 
@@ -1029,24 +1029,24 @@ Aplikasi dianggap berhasil jika:
 
 1. User dapat menghitung estimasi savings dengan mudah.
 2. User dapat memahami perbedaan biaya lama dan biaya baru.
-3. User dapat melihat dampak Globalizer terhadap workflow.
-4. Sales team dapat menggunakan calculator ini untuk menjelaskan value Globalizer.
+3. User dapat melihat dampak Fluent terhadap workflow.
+4. Sales team dapat menggunakan calculator ini untuk menjelaskan value Fluent.
 5. Hasil kalkulasi konsisten dengan rumus yang sudah ditentukan.
 
 ---
 
 ## 24. Summary
 
-HITL Cost Savings Calculator adalah aplikasi sederhana tetapi penting untuk menunjukkan value Globalizer.
+HITL Cost Savings Calculator adalah aplikasi sederhana tetapi penting untuk menunjukkan value Fluent.
 
 Logic utama aplikasi:
 
 ```text
 Biaya Lama = Biaya review manusia saat ini
 
-Biaya Baru = Sisa biaya review manusia + biaya Globalizer
+Biaya Baru = Sisa biaya review manusia + biaya Fluent
 
 Savings = Biaya Lama - Biaya Baru
 ```
 
-Dengan aplikasi ini, user dapat melihat secara langsung berapa besar penghematan biaya dan pengurangan pekerjaan review manusia setelah menggunakan Globalizer.
+Dengan aplikasi ini, user dapat melihat secara langsung berapa besar penghematan biaya dan pengurangan pekerjaan review manusia setelah menggunakan Fluent.

@@ -10,8 +10,8 @@ describe("calculateHitlSavings — PRD §13 example", () => {
     expect(r.reducedHitlWords).toBe(170_000);
     expect(r.newHitlWords).toBe(30_000);
     expect(r.newHitlCost).toBe(1_500);
-    expect(r.globalizerUsageCost).toBe(3_000);
-    expect(r.totalCostWithGlobalizer).toBe(4_500);
+    expect(r.fluentUsageCost).toBe(3_000);
+    expect(r.totalCostWithFluent).toBe(4_500);
     expect(r.monthlySavings).toBe(5_500);
     expect(r.costReduction).toBeCloseTo(55, 5);
     expect(r.newHitlRate).toBeCloseTo(3, 5);
@@ -34,41 +34,41 @@ describe("calculateHitlSavings — edge cases (PRD §22)", () => {
     expect(r.currentHitlWords).toBe(DEFAULT_INPUT.monthlyTranslationVolume);
   });
 
-  it("handles globalizerHitlReduction = 0 → no HITL reduction", () => {
+  it("handles fluentHitlReduction = 0 → no HITL reduction", () => {
     const r = calculateHitlSavings({
       ...DEFAULT_INPUT,
-      globalizerHitlReduction: 0,
+      fluentHitlReduction: 0,
     });
     expect(r.reducedHitlWords).toBe(0);
     expect(r.newHitlWords).toBe(r.currentHitlWords);
     expect(r.newHitlRate).toBeCloseTo(DEFAULT_INPUT.currentHitlRate, 5);
   });
 
-  it("handles globalizerHitlReduction = 100 → newHitlWords = 0", () => {
+  it("handles fluentHitlReduction = 100 → newHitlWords = 0", () => {
     const r = calculateHitlSavings({
       ...DEFAULT_INPUT,
-      globalizerHitlReduction: 100,
+      fluentHitlReduction: 100,
     });
     expect(r.newHitlWords).toBe(0);
     expect(r.newHitlCost).toBe(0);
     expect(r.newHitlRate).toBe(0);
   });
 
-  it("handles globalizerPricePerWord = 0 → globalizerUsageCost = 0", () => {
+  it("handles fluentPricePerWord = 0 → fluentUsageCost = 0", () => {
     const r = calculateHitlSavings({
       ...DEFAULT_INPUT,
-      globalizerPricePerWord: 0,
+      fluentPricePerWord: 0,
     });
-    expect(r.globalizerUsageCost).toBe(0);
+    expect(r.fluentUsageCost).toBe(0);
   });
 
-  it("returns negative monthlySavings if Globalizer is more expensive", () => {
+  it("returns negative monthlySavings if Fluent is more expensive", () => {
     const r = calculateHitlSavings({
       monthlyTranslationVolume: 1_000_000,
       currentHitlRate: 5,
       costPerHitlWord: 0.02,
-      globalizerHitlReduction: 25,
-      globalizerPricePerWord: 0.01,
+      fluentHitlReduction: 25,
+      fluentPricePerWord: 0.01,
     });
     expect(r.monthlySavings).toBeLessThan(0);
     expect(r.costReduction).toBeLessThan(0);
@@ -97,18 +97,18 @@ describe("calculateHitlSavings — validation", () => {
     ).toThrow();
   });
 
-  it("throws when globalizerHitlReduction is out of range", () => {
+  it("throws when fluentHitlReduction is out of range", () => {
     expect(() =>
-      calculateHitlSavings({ ...DEFAULT_INPUT, globalizerHitlReduction: -1 }),
+      calculateHitlSavings({ ...DEFAULT_INPUT, fluentHitlReduction: -1 }),
     ).toThrow();
     expect(() =>
-      calculateHitlSavings({ ...DEFAULT_INPUT, globalizerHitlReduction: 101 }),
+      calculateHitlSavings({ ...DEFAULT_INPUT, fluentHitlReduction: 101 }),
     ).toThrow();
   });
 
-  it("throws when globalizerPricePerWord is negative", () => {
+  it("throws when fluentPricePerWord is negative", () => {
     expect(() =>
-      calculateHitlSavings({ ...DEFAULT_INPUT, globalizerPricePerWord: -0.001 }),
+      calculateHitlSavings({ ...DEFAULT_INPUT, fluentPricePerWord: -0.001 }),
     ).toThrow();
   });
 });

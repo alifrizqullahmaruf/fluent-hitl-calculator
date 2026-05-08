@@ -5,8 +5,8 @@ export function calculateHitlSavings(input: CalculatorInput): CalculatorResult {
     monthlyTranslationVolume,
     currentHitlRate,
     costPerHitlWord,
-    globalizerHitlReduction,
-    globalizerPricePerWord,
+    fluentHitlReduction,
+    fluentPricePerWord,
   } = input;
 
   if (monthlyTranslationVolume <= 0) {
@@ -18,33 +18,33 @@ export function calculateHitlSavings(input: CalculatorInput): CalculatorResult {
   if (costPerHitlWord < 0) {
     throw new Error("Cost per HITL word cannot be negative");
   }
-  if (globalizerHitlReduction < 0 || globalizerHitlReduction > 100) {
-    throw new Error("Globalizer HITL reduction must be between 0 and 100");
+  if (fluentHitlReduction < 0 || fluentHitlReduction > 100) {
+    throw new Error("Fluent HITL reduction must be between 0 and 100");
   }
-  if (globalizerPricePerWord < 0) {
-    throw new Error("Globalizer price per word cannot be negative");
+  if (fluentPricePerWord < 0) {
+    throw new Error("Fluent price per word cannot be negative");
   }
 
   const currentHitlRateDecimal = currentHitlRate / 100;
-  const globalizerHitlReductionDecimal = globalizerHitlReduction / 100;
+  const fluentHitlReductionDecimal = fluentHitlReduction / 100;
 
   const currentHitlWords =
     monthlyTranslationVolume * currentHitlRateDecimal;
   const currentHitlCost = currentHitlWords * costPerHitlWord;
 
-  const reducedHitlWords = currentHitlWords * globalizerHitlReductionDecimal;
+  const reducedHitlWords = currentHitlWords * fluentHitlReductionDecimal;
   const newHitlWords = currentHitlWords - reducedHitlWords;
 
   const newHitlCost = newHitlWords * costPerHitlWord;
-  const globalizerUsageCost = monthlyTranslationVolume * globalizerPricePerWord;
+  const fluentUsageCost = monthlyTranslationVolume * fluentPricePerWord;
 
-  const totalCostWithGlobalizer = newHitlCost + globalizerUsageCost;
-  const monthlySavings = currentHitlCost - totalCostWithGlobalizer;
+  const totalCostWithFluent = newHitlCost + fluentUsageCost;
+  const monthlySavings = currentHitlCost - totalCostWithFluent;
 
   const costReduction =
     currentHitlCost > 0 ? (monthlySavings / currentHitlCost) * 100 : 0;
 
-  const newHitlRate = currentHitlRate * (1 - globalizerHitlReductionDecimal);
+  const newHitlRate = currentHitlRate * (1 - fluentHitlReductionDecimal);
 
   return {
     currentHitlWords,
@@ -52,8 +52,8 @@ export function calculateHitlSavings(input: CalculatorInput): CalculatorResult {
     reducedHitlWords,
     newHitlWords,
     newHitlCost,
-    globalizerUsageCost,
-    totalCostWithGlobalizer,
+    fluentUsageCost,
+    totalCostWithFluent,
     monthlySavings,
     costReduction,
     newHitlRate,

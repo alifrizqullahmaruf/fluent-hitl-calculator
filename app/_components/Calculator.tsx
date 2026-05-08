@@ -61,20 +61,20 @@ export function Calculator({ initial }: { initial: CalculatorInput }) {
           />
           <LabeledSlider
             stepNumber={4}
-            label="Globalizer HITL Reduction"
-            help="Percentage of HITL work Globalizer is expected to eliminate."
-            value={input.globalizerHitlReduction}
-            onChange={(v) => update("globalizerHitlReduction", v)}
-            bounds={SLIDER_BOUNDS.globalizerHitlReduction}
+            label="Fluent HITL Reduction"
+            help="Percentage of HITL work Fluent is expected to eliminate."
+            value={input.fluentHitlReduction}
+            onChange={(v) => update("fluentHitlReduction", v)}
+            bounds={SLIDER_BOUNDS.fluentHitlReduction}
             format={(n) => `${n}%`}
           />
           <LabeledSlider
             stepNumber={5}
-            label="Globalizer Price per Word"
-            help="Globalizer's per-word price applied to your full translation volume."
-            value={input.globalizerPricePerWord}
-            onChange={(v) => update("globalizerPricePerWord", v)}
-            bounds={SLIDER_BOUNDS.globalizerPricePerWord}
+            label="Fluent Price per Word"
+            help="Fluent's per-word price applied to your full translation volume."
+            value={input.fluentPricePerWord}
+            onChange={(v) => update("fluentPricePerWord", v)}
+            bounds={SLIDER_BOUNDS.fluentPricePerWord}
             format={(n) => `$${n.toFixed(3)}`}
           />
           <HowItWorksCard />

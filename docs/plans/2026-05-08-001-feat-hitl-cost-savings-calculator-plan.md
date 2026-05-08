@@ -7,7 +7,7 @@ date: 2026-05-08
 
 # HITL Cost Savings Calculator
 
-Bangun aplikasi single-page kalkulator interaktif yang menghitung estimasi penghematan biaya translation workflow ketika perusahaan memakai Globalizer (Current Process vs With Globalizer). Spesifikasi lengkap ada di [PRD.md](../../PRD.md); plan ini mengikat semua keputusan teknis dan menetapkan struktur file untuk eksekusi.
+Bangun aplikasi single-page kalkulator interaktif yang menghitung estimasi penghematan biaya translation workflow ketika perusahaan memakai Fluent (Current Process vs With Fluent). Spesifikasi lengkap ada di [PRD.md](../../PRD.md); plan ini mengikat semua keputusan teknis dan menetapkan struktur file untuk eksekusi.
 
 Pengguna utama (Localization Manager, Sales Team) cukup buka URL → ubah slider → hasil tampil real-time. URL berisi state input sehingga sales bisa share link parametrized ke prospek.
 
@@ -15,7 +15,7 @@ Pengguna utama (Localization Manager, Sales Team) cukup buka URL → ubah slider
 
 ### Core Functionality
 - [x] Halaman root (`/`) menampilkan calculator menggantikan landing scaffold default
-- [x] 5 input PRD §10 berfungsi: `monthlyTranslationVolume`, `currentHitlRate`, `costPerHitlWord`, `globalizerHitlReduction`, `globalizerPricePerWord`
+- [x] 5 input PRD §10 berfungsi: `monthlyTranslationVolume`, `currentHitlRate`, `costPerHitlWord`, `fluentHitlReduction`, `fluentPricePerWord`
 - [x] Volume input punya 3 preset chips (100K / 1M / 10M) — klik mengisi field & re-calc (FR-010)
 - [x] 4 slider memiliki range bound sesuai PRD §19.5 tabel (FR-011)
 - [x] Setiap label input punya icon `(?)` dengan tooltip penjelasan (FR-014)
@@ -38,7 +38,7 @@ Pengguna utama (Localization Manager, Sales Team) cukup buka URL → ubah slider
 - [x] Slider/input tidak bisa diatur ke nilai invalid (range bounded)
 - [x] `currentHitlCost = 0` → `costReduction = 0` (no NaN dari division-by-zero)
 - [x] Monthly savings negatif → tampilkan warna red + label "biaya baru lebih mahal"
-- [x] `globalizerReduction = 100%` → newHitlWords = 0, bar pendek hilang/0-height handled
+- [x] `fluentReduction = 100%` → newHitlWords = 0, bar pendek hilang/0-height handled
 
 ### Non-Functional (PRD §21)
 - [x] Responsive: layout 2-kolom di desktop (≥1024px), 1-kolom stack di mobile/tablet
@@ -147,8 +147,8 @@ export type CalculatorInput = {
   monthlyTranslationVolume: number;
   currentHitlRate: number;          // %
   costPerHitlWord: number;          // $
-  globalizerHitlReduction: number;  // %
-  globalizerPricePerWord: number;   // $
+  fluentHitlReduction: number;  // %
+  fluentPricePerWord: number;   // $
 };
 
 export type CalculatorResult = {
@@ -157,8 +157,8 @@ export type CalculatorResult = {
   reducedHitlWords: number;
   newHitlWords: number;
   newHitlCost: number;
-  globalizerUsageCost: number;
-  totalCostWithGlobalizer: number;
+  fluentUsageCost: number;
+  totalCostWithFluent: number;
   monthlySavings: number;
   costReduction: number;            // %
   newHitlRate: number;              // %
@@ -168,15 +168,15 @@ export const DEFAULT_INPUT: CalculatorInput = {
   monthlyTranslationVolume: 1_000_000,
   currentHitlRate: 20,
   costPerHitlWord: 0.05,
-  globalizerHitlReduction: 85,
-  globalizerPricePerWord: 0.003,
+  fluentHitlReduction: 85,
+  fluentPricePerWord: 0.003,
 };
 
 export const SLIDER_BOUNDS = {
   currentHitlRate:        { min: 5,     max: 70,   step: 1     },
   costPerHitlWord:        { min: 0.02,  max: 0.15, step: 0.01  },
-  globalizerHitlReduction:{ min: 25,    max: 90,   step: 1     },
-  globalizerPricePerWord: { min: 0.001, max: 0.01, step: 0.001 },
+  fluentHitlReduction:{ min: 25,    max: 90,   step: 1     },
+  fluentPricePerWord: { min: 0.001, max: 0.01, step: 0.001 },
 } as const;
 
 export const VOLUME_PRESETS = [
@@ -266,8 +266,8 @@ describe('calculateHitlSavings — PRD §13 example', () => {
     expect(r.reducedHitlWords).toBe(170_000);
     expect(r.newHitlWords).toBe(30_000);
     expect(r.newHitlCost).toBe(1_500);
-    expect(r.globalizerUsageCost).toBe(3_000);
-    expect(r.totalCostWithGlobalizer).toBe(4_500);
+    expect(r.fluentUsageCost).toBe(3_000);
+    expect(r.totalCostWithFluent).toBe(4_500);
     expect(r.monthlySavings).toBe(5_500);
     expect(r.costReduction).toBeCloseTo(55, 5);
     expect(r.newHitlRate).toBeCloseTo(3, 5);
@@ -275,8 +275,8 @@ describe('calculateHitlSavings — PRD §13 example', () => {
 
   // edge cases per PRD §22:
   it('handles currentHitlCost = 0 without NaN', () => { /* ... */ });
-  it('handles 100% globalizer reduction → newHitlWords = 0', () => { /* ... */ });
-  it('returns negative monthlySavings if Globalizer is more expensive', () => { /* ... */ });
+  it('handles 100% fluent reduction → newHitlWords = 0', () => { /* ... */ });
+  it('returns negative monthlySavings if Fluent is more expensive', () => { /* ... */ });
 });
 ```
 
@@ -319,7 +319,7 @@ input[type="range"].brand-slider {
 - Drag every slider → values update tanpa lag, URL berubah
 - Click preset 100K / 10M → volume berubah, savings scale linearly
 - Open `/?monthlyTranslationVolume=5000000&currentHitlRate=40` di tab baru → state ter-restore
-- Set globalizerPricePerWord ke max ($0.01), reduction ke min (25%) → savings bisa negatif → UI menampilkan warning
+- Set fluentPricePerWord ke max ($0.01), reduction ke min (25%) → savings bisa negatif → UI menampilkan warning
 - Resize ke 375px width → layout stack, semua kontrol tetap usable
 
 ## Sources

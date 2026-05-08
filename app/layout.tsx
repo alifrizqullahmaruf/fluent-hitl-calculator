@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "HITL Cost Savings Calculator | Globalizer",
+  title: "HITL Cost Savings Calculator | Fluent",
   description:
-    "See how much translation rework Globalizer can eliminate. Estimate your monthly HITL savings in seconds.",
+    "See how much translation rework Fluent can eliminate. Estimate your monthly HITL savings in seconds.",
 };
 
 export default function RootLayout({

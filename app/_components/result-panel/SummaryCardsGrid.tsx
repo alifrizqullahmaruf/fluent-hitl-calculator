@@ -25,22 +25,22 @@ export function SummaryCardsGrid({ result }: { result: CalculatorResult }) {
       />
       <SummaryCard
         icon={User}
-        label="New HITL Cost with Globalizer"
+        label="New HITL Cost with Fluent"
         value={formatCurrencyWhole(result.newHitlCost)}
         sub="per month"
         tone="cost"
       />
       <SummaryCard
         icon={Database}
-        label="Globalizer Usage Cost"
-        value={formatCurrencyWhole(result.globalizerUsageCost)}
+        label="Fluent Usage Cost"
+        value={formatCurrencyWhole(result.fluentUsageCost)}
         sub="per month"
         tone="cost"
       />
       <SummaryCard
         icon={CalcIcon}
-        label="Total Cost with Globalizer"
-        value={formatCurrencyWhole(result.totalCostWithGlobalizer)}
+        label="Total Cost with Fluent"
+        value={formatCurrencyWhole(result.totalCostWithFluent)}
         sub="per month"
         tone="cost"
       />
@@ -48,7 +48,7 @@ export function SummaryCardsGrid({ result }: { result: CalculatorResult }) {
         icon={TrendingUp}
         label="Monthly Savings"
         value={formatCurrencyWhole(result.monthlySavings)}
-        sub={result.monthlySavings >= 0 ? "per month" : "Globalizer is more expensive"}
+        sub={result.monthlySavings >= 0 ? "per month" : "Fluent is more expensive"}
         tone={savingsTone}
       />
       <SummaryCard

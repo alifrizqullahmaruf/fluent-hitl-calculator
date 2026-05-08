@@ -13,8 +13,8 @@ const KEY_MAP: Record<keyof CalculatorInput, string> = {
   monthlyTranslationVolume: "v",
   currentHitlRate: "r",
   costPerHitlWord: "c",
-  globalizerHitlReduction: "g",
-  globalizerPricePerWord: "p",
+  fluentHitlReduction: "f",
+  fluentPricePerWord: "p",
 };
 
 function readKey(params: RawParams, key: string): string | undefined {
@@ -61,17 +61,17 @@ export function searchParamsToInput(params: RawParams): CalculatorInput {
       SLIDER_BOUNDS.costPerHitlWord.min,
       SLIDER_BOUNDS.costPerHitlWord.max,
     ),
-    globalizerHitlReduction: parseNumber(
-      readKey(params, KEY_MAP.globalizerHitlReduction),
-      DEFAULT_INPUT.globalizerHitlReduction,
-      SLIDER_BOUNDS.globalizerHitlReduction.min,
-      SLIDER_BOUNDS.globalizerHitlReduction.max,
+    fluentHitlReduction: parseNumber(
+      readKey(params, KEY_MAP.fluentHitlReduction),
+      DEFAULT_INPUT.fluentHitlReduction,
+      SLIDER_BOUNDS.fluentHitlReduction.min,
+      SLIDER_BOUNDS.fluentHitlReduction.max,
     ),
-    globalizerPricePerWord: parseNumber(
-      readKey(params, KEY_MAP.globalizerPricePerWord),
-      DEFAULT_INPUT.globalizerPricePerWord,
-      SLIDER_BOUNDS.globalizerPricePerWord.min,
-      SLIDER_BOUNDS.globalizerPricePerWord.max,
+    fluentPricePerWord: parseNumber(
+      readKey(params, KEY_MAP.fluentPricePerWord),
+      DEFAULT_INPUT.fluentPricePerWord,
+      SLIDER_BOUNDS.fluentPricePerWord.min,
+      SLIDER_BOUNDS.fluentPricePerWord.max,
     ),
   };
 }

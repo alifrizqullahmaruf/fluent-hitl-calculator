@@ -51,7 +51,7 @@ export function WorkflowImpactCard({
 
         <div className="flex flex-col items-center gap-1 self-center">
           <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-600">
-            {formatPercent(input.globalizerHitlReduction, 0)} reduction
+            {formatPercent(input.fluentHitlReduction, 0)} reduction
           </span>
           <ArrowRight className="h-5 w-5 text-brand-500" />
         </div>
@@ -74,7 +74,7 @@ export function WorkflowImpactCard({
           <p className="text-center text-[11px] leading-tight text-muted">
             words
             <br />
-            Require human review with Globalizer
+            Require human review with Fluent
           </p>
         </div>
       </div>

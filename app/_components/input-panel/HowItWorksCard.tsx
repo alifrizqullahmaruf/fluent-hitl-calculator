@@ -10,7 +10,7 @@ export function HowItWorksCard() {
         <p className="mb-1 font-semibold">How it works</p>
         <p className="text-muted">
           We calculate your current human-in-the-loop (HITL) costs and compare
-          them to costs with Globalizer, which reduces the need for manual
+          them to costs with Fluent, which reduces the need for manual
           review and correction.
         </p>
       </div>
